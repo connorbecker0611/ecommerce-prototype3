@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your Playmate Sock Dolls LLC Prototype</title>
+
+<style>
+body { font-family: Arial, sans-serif; margin:0; background:#f5f5f5; }
+header { background:#f472b6; color:white; padding:15px; display:flex; justify-content:space-between; align-items:center; }
+header h1 { margin:0; font-size:20px; }
+nav a { color:white; margin:0 10px; text-decoration:none; font-size:14px; }
+.container { padding:20px; }
+.hero { background:white; padding:20px; border-radius:10px; }
+.products { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:15px; margin-top:20px; }
+.product { background:white; padding:15px; border-radius:10px; }
+button { padding:8px 10px; cursor:pointer; }
+.cart { background:white; padding:15px; margin-top:20px; border-radius:10px; }
+input, select { padding:6px; margin:5px 0; width:100%; }
+.section { display:none; }
+.section.active { display:block; }
+footer { text-align:center; padding:10px; font-size:12px; }
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Your Playmate Sock Dolls LLC</h1>
+<nav>
+<a href="#home" onclick="show('home')">Home</a>
+<a href="#checkout" onclick="show('checkout')">Checkout</a>
+<a href="#login" onclick="show('login')">Login</a>
+<a href="#about" onclick="show('about')">About</a>
+<a href="#contact" onclick="show('contact')">Contact</a>
+<a href="#chat" onclick="show('chat')">Chat</a>
+</nav>
+</header>
+
+<div class="container">
+
+<!-- HOME -->
+<div id="home" class="section active">
+<div class="hero">
+<h2>Welcome to Playmate Sock Dolls</h2>
+<p>Bright, comforting sock dolls designed to bring joy and companionship to children during difficult times.</p>
+
+<input type="text" placeholder="Search sock dolls... (Amazon-style product search)" aria-label="Product search" />
+</div>
+
+<div class="products">
+<div class="product">
+<h3>Hero Bunny Sock Doll</h3>
+<p>$25</p>
+<button onclick="add('Hero Bunny Sock Doll',25)">Add to Cart</button>
+</div>
+
+<div class="product">
+<h3>Comfort Bear Sock Doll</h3>
+<p>$30</p>
+<button onclick="add('Comfort Bear Sock Doll',30)">Add to Cart</button>
+</div>
+
+<div class="product">
+<h3>Smiley Star Sock Doll</h3>
+<p>$20</p>
+<button onclick="add('Smiley Star Sock Doll',20)">Add to Cart</button>
+</div>
+</div>
+</div>
+
+<!-- CHECKOUT -->
+<div id="checkout" class="section">
+<h2>Checkout Page</h2>
+
+<div class="cart">
+<h3>Shopping Cart</h3>
+<div id="cartItems"></div>
+<p id="total"></p>
+<button onclick="clearCart()">Clear Cart</button>
+</div>
+
+<h3>Customer Profile</h3>
+<input placeholder="Full Name" />
+<input placeholder="Email" />
+
+<h3>Billing Information</h3>
+<input placeholder="Credit Card Number" />
+<input placeholder="Zip Code" id="zip" />
+
+<h3>Shipping Options</h3>
+<select id="shipping">
+<option value="standard">Standard Shipping</option>
+<option value="expedited">Expedited (UPS 2-Day)</option>
+</select>
+
+<button onclick="checkout()">Place Order</button>
+<p id="summary"></p>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="section">
+<h2>Returning Customer Login</h2>
+<input placeholder="Username" />
+<input placeholder="Password" type="password" />
+<button>Login</button>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="section">
+<h2>About Us</h2>
+<p>
+Your Playmate Sock Dolls LLC creates soft, comforting sock dolls designed to bring emotional support,
+joy, and companionship to seriously ill children during hospital stays and recovery.
+</p>
+</div>
+
+<!-- CONTACT -->
+<div id="contact" class="section">
+<h2>Contact Us</h2>
+<p>Email: support@playmatesockdolls.com</p>
+<p>Phone: (555) 123-4567</p>
+</div>
+
+<!-- CHAT -->
+<div id="chat" class="section">
+<h2>Sales Support Specialist Chat</h2>
+<p>Live chat support is currently simulated for this prototype.</p>
+<p>For immediate help, contact support@playmatesockdolls.com</p>
+</div>
+
+</div>
+
+<footer>
+<p>&copy; 2026 Your Playmate Sock Dolls LLC Prototype</p>
+</footer>
+
+<script>
+let cart = [];
+
+function show(id){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+
+function add(name, price){
+ cart.push({name,price});
+ render();
+}
+
+function render(){
+ let html="";
+ let total=0;
+
+ cart.forEach((c,i)=>{
+ total += c.price;
+ html += `${c.name} - $${c.price} 
+ <button onclick="removeItem(${i})">Remove</button><br>`;
+ });
+
+ document.getElementById('cartItems').innerHTML = html;
+ document.getElementById('total').innerText = "Total: $" + total;
+}
+
+function removeItem(i){
+ cart.splice(i,1);
+ render();
+}
+
+function clearCart(){
+ cart = [];
+ render();
+}
+
+function checkout(){
+ let zip = document.getElementById('zip').value;
+ let taxRate = 0.07;
+
+ let subtotal = cart.reduce((a,b)=>a+b.price,0);
+ let tax = subtotal * taxRate;
+
+ let shippingType = document.getElementById('shipping').value;
+ let shipCost = shippingType === "expedited" ? 15 : 5;
+
+ let final = subtotal + tax + shipCost;
+
+ document.getElementById('summary').innerText =
+ `Zip: ${zip} | Tax: $${tax.toFixed(2)} | Shipping: $${shipCost} | Final Total: $${final.toFixed(2)}`;
+}
+</script>
+
+</body>
+</html>
